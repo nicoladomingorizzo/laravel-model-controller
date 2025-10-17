@@ -1,0 +1,140 @@
+// Rimuovi tutte le importazioni di Bootstrap!
+// Esegui la pulizia e usa il tuo SCSS.
+
+@import url('https://fonts.bunny.net/css?family=Nunito');
+
+// 1. Correzione di Sicurezza: usiamo un valore fisso per evitare crash di compilazione
+// Se il tuo _variables.scss esiste e funziona, questa riga lo importerà
+@import 'variables'; 
+
+// ------------------------------------------
+// STILI GLOBALI E DI RESET
+// ------------------------------------------
+body {
+    // Se la variabile $body-bg fallisce, SASS si blocca.
+    // Usiamo la variabile, ma se il problema persiste, dovrai sostituirla con il valore #f8fafc.
+    background-color: $body-bg; 
+    font-family: 'Nunito', sans-serif;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+// *** IMPORTANTE: Aggiungo un titolo per testare che il CSS sia caricato ***
+.app-title {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+
+// ------------------------------------------
+// LAYOUT: GRIGLIA RESPONSIVE CSS
+// ------------------------------------------
+
+.card-grid {
+    display: grid;
+    // Imposta una griglia che si adatta automaticamente (responsive)
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; // Spazio tra le card
+}
+
+
+// ------------------------------------------
+// STILE DELLA SINGOLA CARD
+// ------------------------------------------
+
+.movie-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%; /* Aggiunto per coerenza */
+    
+    // Effetto hover
+    &:hover {
+        transform: translateY(-5px); // Effetto sollevamento
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+}
+
+.card-header {
+    background-color: #007bff; // Blu
+    color: white;
+    padding: 20px 15px;
+    text-align: center;
+}
+
+.card-title {
+    margin: 0 0 5px 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.card-subtitle {
+    display: block;
+    margin: 0;
+    font-style: italic;
+    opacity: 0.9;
+    font-size: 0.9rem;
+}
+
+.card-body {
+    padding: 20px 15px;
+    flex-grow: 1; // Permette al corpo di riempire lo spazio
+    display: flex; /* Flexbox aggiunto per allineamento */
+    flex-direction: column; /* Flexbox aggiunto per allineamento */
+    
+    p {
+        margin-bottom: 10px;
+        font-size: 1rem;
+    }
+    
+    strong {
+        color: #444;
+        font-weight: 600;
+    }
+    
+    /* Aggiunto per spingere il footer in basso */
+    .spacer {
+        flex-grow: 1;
+    }
+}
+
+.card-footer {
+    background-color: #e9ecef; // Grigio chiaro
+    padding: 15px;
+    text-align: right;
+    border-top: 1px solid #dee2e6;
+}
+
+.card-vote {
+    color: #28a745; // Verde per il voto
+    font-weight: 700;
+    font-size: 1.3rem;
+    display: inline-block;
+}
+
+// Media Query per la Responsività su schermi piccoli (es. telefono)
+@media (max-width: 600px) {
+    .card-grid {
+        grid-template-columns: 1fr; 
+    }
+    
+    .main-container {
+        margin-top: 20px;
+        padding: 0 10px;
+    }
+}
